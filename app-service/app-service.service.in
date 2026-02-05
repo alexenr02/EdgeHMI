@@ -1,0 +1,20 @@
+[Unit]
+Description=EdgeHMI Application Service
+Documentation=https://github.com/alexe/EdgeHMI
+# Application service must start before the HMI
+# It depends on sensor-service being available
+After=dbus.service sensor-service.service
+Wants=sensor-service.service
+
+[Service]
+Type=simple
+ExecStart=@CMAKE_INSTALL_PREFIX@/bin/app-service
+Restart=on-failure
+RestartSec=5s
+# Service acts as D-Bus aggregator, needs system bus access
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

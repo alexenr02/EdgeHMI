@@ -1,0 +1,14 @@
+[Unit]
+Description=EdgeHMI sensor service (Phase 1 stub)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/sensor-service
+Restart=on-failure
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sensor-service
+
+[Install]
+WantedBy=multi-user.target
